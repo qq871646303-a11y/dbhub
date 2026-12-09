@@ -1,26 +1,25 @@
-# DBHub Documentation
+# DBHub 文档
 
-See the [branding guide](../BRANDING.md) for the Aurora Bloom logo variants, the Zinc interface palette, and the asset update workflow.
+Aurora Bloom logo 变体、Zinc 界面配色与资源更新流程见[品牌指南](../BRANDING.md)。
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview documentation locally:
+安装 [Mintlify CLI](https://www.npmjs.com/package/mint) 以在本地预览文档：
 
 ```bash
 npm i -g mint
 ```
 
-Run the following command at the root of your documentation (where `docs.json` is located):
+在文档根目录（`docs.json` 所在位置）运行以下命令：
 
 ```bash
 cd docs
 mint dev
 ```
 
-## Featured blog post
+## 精选博客文章
 
-The landing-page pill links to the newest post with `featured: true`, sorted by
-its `date` in `YYYY-MM-DD` format. Omit `featured` or set it to `false` for other
-posts. Older featured posts can stay marked; the newest date wins. If no posts
-are featured, the pill is hidden.
+首页的胶囊链接指向 `featured: true` 的最新文章，按 `YYYY-MM-DD` 格式的
+`date` 排序。其他文章省略 `featured` 或设为 `false`。较旧的精选文章可以保留
+标记；日期最新的胜出。如果没有文章被精选，胶囊链接会隐藏。
 
 ```yaml
 title: "DBHub 2.0.0"
@@ -28,7 +27,6 @@ date: "2026-11-21"
 featured: true
 ```
 
-After changing blog frontmatter, run `pnpm sync:featured-blog` from the repository
-root and commit the generated `docs/snippets/featured-blog.jsx` with the post.
-CI checks that the snippet matches the frontmatter. The link is rendered as
-static HTML, with no browser requests to discover posts.
+修改博客 frontmatter 后，在仓库根目录运行 `pnpm sync:featured-blog`，并把生成的
+`docs/snippets/featured-blog.jsx` 与文章一起提交。CI 会检查该 snippet 与 frontmatter
+是否一致。链接以静态 HTML 渲染，浏览器无需发请求来发现文章。
